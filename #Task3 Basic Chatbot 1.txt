@@ -1,0 +1,37 @@
+ # Task3 Basic Chatbot 
+
+# Function to get chatbot response
+def chatbot_response(user_input):
+    user_input = user_input.lower()
+
+    if user_input == "hello":
+        return "Hi!"
+    elif user_input == "how are you":
+        return "I'm fine, thanks!"
+    elif user_input == "bye":
+        return "Goodbye!"
+    else:
+        return "Sorry, I don't understand."
+
+print("Chatbot: Hello! Type 'bye' to exit.")
+
+# Chat loop
+while True:
+    user_input = input("You: ")
+    response = chatbot_response(user_input)
+    print("Chatbot:", response)
+
+    if user_input.lower() == "bye":
+        break
+
+OUTPUT:
+
+Chatbot: Hello! Type 'bye' to exit.
+You: hello
+Chatbot: Hi!
+You: how are you
+Chatbot: I'm fine, thanks!
+You: what is your name
+Chatbot: Sorry, I don't understand.
+You: bye
+Chatbot: Goodbye!

@@ -1,0 +1,90 @@
+ #Task1: Hangman Game
+
+import random
+
+# Predefined list of words
+words = ["python", "java", "apple", "computer", "machine"]
+
+# Select a random word
+word = random.choice(words)
+guessed_letters = []
+attempts = 6
+
+print("Welcome to Hangman Game!")
+print("Guess the word, one letter at a time.")
+
+# Game loop
+while attempts > 0:
+    # Display the current guessed word
+    display_word = ""
+    for letter in word:
+        if letter in guessed_letters:
+            display_word += letter + " "
+        else:
+            display_word += "_ "
+    print("\nWord:", display_word)
+
+    # Check if the player has guessed the word
+    if "_" not in display_word:
+        print("🎉 Congratulations! You guessed the word correctly.")
+        break
+
+    # Take user input
+    guess = input("Enter a letter: ").lower()
+
+    # Check if letter is already guessed
+    if guess in guessed_letters:
+        print("You already guessed that letter.")
+        continue
+
+    guessed_letters.append(guess)
+
+    # Check if guess is correct
+    if guess in word:
+        print("Correct guess!")
+    else:
+        attempts -= 1
+        print("Wrong guess!")
+        print("Remaining attempts:", attempts)
+
+# If attempts are over
+if attempts == 0:
+    print("\n❌ Game Over!")
+    print("The correct word was:", word)
+
+
+OUTPUT:
+Welcome to Hangman Game!
+Guess the word, one letter at a time.
+
+Word: _ _ _ _ _ _
+Enter a letter: p
+Correct guess!
+
+Word: p _ _ _ _ _
+Enter a letter: x
+Wrong guess!
+Remaining attempts: 5
+
+Word: p _ _ _ _ _
+Enter a letter: y
+Correct guess!
+
+Word: p y _ _ _ _
+Enter a letter: t
+Correct guess!
+
+Word: p y t _ _ _
+Enter a letter: h
+Correct guess!
+
+Word: p y t h _ _
+Enter a letter: o
+Correct guess!
+
+Word: p y t h o _
+Enter a letter: n
+Correct guess!
+
+🎉 Congratulations! You guessed the word correctly.
+
